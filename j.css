@@ -700,7 +700,7 @@ html, body {
 .cloud-card-close:focus-visible { outline: 3px solid #4da3ff; outline-offset: 3px; }
 .cloud-emoji { font-size: 1.16em; line-height: 1; vertical-align: -.08em; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1024px) and (orientation: portrait) {
   .cloud-sleep { left: 6%; top: 9%; width: clamp(118px, 31vw, 176px); }
   .cloud-chat { right: 7%; top: 22%; width: clamp(104px, 27vw, 154px); }
   .cloud-label { font-size: clamp(16px, 4.4vw, 22px); }
@@ -719,4 +719,30 @@ html, body {
   }
 
   .cloud-card.show { transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .house {
+    top: auto;
+    bottom: 22%;
+    left: 50%;
+    width: min(132vw, 65vh);
+    transform: translateX(-50%);
+  }
+
+  .tree-wrap {
+    bottom: 8%;
+    width: 34%;
+  }
+
+  .snowball {
+    width: clamp(58px, 15vw, 72px);
+  }
+
+  .music-box {
+    right: 15%;
+    bottom: -28%;
+    width: clamp(132px, 38vw, 162px);
+    height: clamp(88px, 25vw, 108px);
+  }
 }
