@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>圣诞音乐盒 · 木屋剖面</title>
+<link rel="stylesheet" href="j.css" />
+</head>
+<body>
+<audio id="musicBoxAudio" src="assets/music.m4a" loop preload="auto"></audio>
+<div id="stage">
+  <div class="snow-ground"></div>
+    <button class="moon-btn" id="moonBtn" type="button" aria-label="切换成满月" aria-pressed="false" title="切换月亮">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <mask id="moonMask">
+                <!-- 白色保留，黑色挖掉 -->
+                <rect width="100" height="100" fill="black"/>
+                <circle cx="56" cy="44" r="34" fill="white"/>
+                <circle class="moon-cut" cx="74" cy="36" r="30" fill="black"/>
+              </mask>
+            </defs>
+            <circle class="moon-body" cx="56" cy="44" r="34" fill="#ffe9a6" mask="url(#moonMask)"/>
+          </svg>
+        </button>
+    <div class="cloud-layer" aria-label="云朵信箱">
+      <button class="cloud cloud-sleep" id="cloudSleep" type="button" aria-controls="cloudCard"
+        aria-expanded="false" aria-label="睡前云朵，点一下随机抽一句睡前的话" title="点一下，随机抽一句睡前的话">
+        <svg viewBox="0 0 180 104" aria-hidden="true" focusable="false">
+          <path class="cloud-shadow" d="M39 87C21 87 8 75 8 59C8 45 18 34 33 32C36 16 50 5 69 5C89 5 104 18 108 35C116 29 126 25 136 25C157 25 173 40 173 60C173 77 160 90 140 90H39Z" transform="translate(0 4)"/>
+          <path class="cloud-body" d="M39 87C21 87 8 75 8 59C8 45 18 34 33 32C36 16 50 5 69 5C89 5 104 18 108 35C116 29 126 25 136 25C157 25 173 40 173 60C173 77 160 90 140 90H39Z"/>
+          <path class="cloud-highlight" d="M24 56C26 43 36 35 49 35"/>
+          <path class="cloud-highlight" d="M131 34C146 34 158 43 163 56" opacity=".6"/>
+        </svg>
+        <span class="cloud-label">睡前</span>
+        <span class="cloud-hint">点一下</span>
+      </button>
+      <button class="cloud cloud-chat" id="cloudChat" type="button" aria-controls="cloudCard"
+        aria-expanded="false" aria-label="闲聊云朵，点一下随机抽一句闲聊的话" title="点一下，随机抽一句闲聊的话">
+        <svg viewBox="0 0 180 104" aria-hidden="true" focusable="false">
+          <path class="cloud-shadow" d="M39 87C21 87 8 75 8 59C8 45 18 34 33 32C36 16 50 5 69 5C89 5 104 18 108 35C116 29 126 25 136 25C157 25 173 40 173 60C173 77 160 90 140 90H39Z" transform="translate(0 4)"/>
+          <path class="cloud-body" d="M39 87C21 87 8 75 8 59C8 45 18 34 33 32C36 16 50 5 69 5C89 5 104 18 108 35C116 29 126 25 136 25C157 25 173 40 173 60C173 77 160 90 140 90H39Z"/>
+          <path class="cloud-highlight" d="M24 56C26 43 36 35 49 35"/>
+          <path class="cloud-highlight" d="M131 34C146 34 158 43 163 56" opacity=".6"/>
+        </svg>
+        <span class="cloud-label">闲聊</span>
+        <span class="cloud-hint">点一下</span>
+      </button>
+    </div>
+    <div class="house">
+      
+    <svg class="room-svg" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet">
+
+      <!-- 外层房子五边形底色 -->
+      <polygon points="500,40 920,300 920,710 80,710 80,300"
+        fill="#8c5a34"
+        stroke="#4a2a14" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 外层房子粗轮廓 -->
+      <polygon class="house-outline"
+        points="500,40 920,300 920,710 80,710 80,300"
+        fill="none"
+        stroke="#4a2a14"
+        stroke-width="14"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+      <!-- 左屋顶斜面 -->
+      <polygon points="500,40 80,300 210,330 500,155"
+        fill="#7a4b28"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 右屋顶斜面 -->
+      <polygon points="500,40 920,300 790,330 500,155"
+        fill="#7a4b28"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 左墙 -->
+      <polygon points="80,300 210,330 210,660 80,710"
+        fill="#9e6d43"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 右墙 -->
+      <polygon points="920,300 790,330 790,660 920,710"
+        fill="#9e6d43"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 地板（窄一点，按你线稿） -->
+      <polygon points="210,660 790,660 920,710 80,710"
+        fill="#b88354"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 内山墙 -->
+      <polygon points="500,155 790,330 210,330"
+        fill="#c99a6c"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- 后墙矩形 -->
+      <rect x="210" y="330" width="580" height="330"
+        fill="#c99a6c"
+        stroke="#4a2a14" stroke-width="6" stroke-linejoin="round"/>
+      <g class="window">
+        <rect x="265" y="380" width="145" height="115" rx="6"
+          fill="#7a4b28"
+          stroke="#4a2a14" stroke-width="7"/>
+
+        <rect x="279" y="394" width="117" height="87" rx="3"
+          fill="#ffd98a"
+          stroke="#4a2a14" stroke-width="5"/>
+
+        <line x1="337.5" y1="394" x2="337.5" y2="481"
+          stroke="#4a2a14" stroke-width="5"/>
+        <line x1="279" y1="437.5" x2="396" y2="437.5"
+          stroke="#4a2a14" stroke-width="5"/>
+
+        <circle cx="310" cy="420" r="6" fill="#fff3c4" opacity=".9"/>
+        <circle cx="365" cy="460" r="4" fill="#fff3c4" opacity=".75"/>
+      </g>
+      <!-- 屋脊进深 -->
+      <line x1="500" y1="40" x2="500" y2="155"
+        stroke="#4a2a14" stroke-width="6"/>
+
+      <!-- 内山墙斜边 -->
+      <line x1="500" y1="155" x2="210" y2="330"
+        stroke="#4a2a14" stroke-width="6"/>
+      <line x1="500" y1="155" x2="790" y2="330"
+        stroke="#4a2a14" stroke-width="6"/>
+
+      <!-- 屋檐连接 -->
+      <line x1="80" y1="300" x2="210" y2="330"
+        stroke="#4a2a14" stroke-width="6"/>
+      <line x1="920" y1="300" x2="790" y2="330"
+        stroke="#4a2a14" stroke-width="6"/>
+
+      <!-- 地板木纹：少一点，别抢结构 -->
+      <line x1="165" y1="682" x2="835" y2="682"
+        stroke="rgba(74,42,20,.35)" stroke-width="3"/>
+    </svg>
+
+    <div class="objects" id="objects">
+      <div class="music-box" id="musicBox" role="button" tabindex="0" aria-label="打开音乐盒，播放音乐" aria-pressed="false" title="点一下开盖播放音乐">
+        <div class="music-box-lid"></div>
+        <div class="music-box-body"></div>
+        <div class="music-box-handle"></div>
+        <div class="music-box-note" aria-hidden="true">♪</div>
+      </div>
+      <div class="snowball you" id="ballYou">
+        <img src="assets/you.png" alt="你">
+      </div>
+
+      <div class="snowball her" id="ballHer">
+        <img src="assets/her.png" alt="她">
+      </div>
+      <div class="tree-wrap">
+      <svg viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg" aria-label="圣诞树">
+        <defs>
+          <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2f9a62"/>
+            <stop offset="55%" stop-color="#237a4d"/>
+            <stop offset="100%" stop-color="#175636"/>
+          </linearGradient>
+      
+          <!-- 简笔雪花 -->
+          <g id="simple-flake" fill="none" stroke="#eefaff" stroke-width="1.8" stroke-linecap="round">
+            <path d="M0 -8V8M-6.9 -4L6.9 4M-6.9 4L6.9 -4"/>
+            <path d="M0 -5L-2.4 -7.4M0 -5L2.4 -7.4M0 5L-2.4 7.4M0 5L2.4 7.4"/>
+          </g>
+      
+          <!-- 四角小星 -->
+          <g id="simple-star4">
+            <path d="M0 -7C1 -2.2 2.2 -1 7 0C2.2 1 1 2.2 0 7C-1 2.2 -2.2 1 -7 0C-2.2 -1 -1 -2.2 0 -7Z"
+              fill="#ffd34d" stroke="#b67a15" stroke-width="1"/>
+          </g>
+      
+          <!-- 挂球：颜色由 use 的 fill 传入 -->
+          <g id="simple-ball">
+            <rect x="-2.2" y="-8.4" width="4.4" height="3" rx="1" fill="#d6a640" stroke="#123a28" stroke-width=".9"/>
+            <circle r="5.4" stroke="#123a28" stroke-width="1.4"/>
+            <path d="M-2.6 -2.4C-1.8 -4 -.2 -4.6 1.6 -4.1" fill="none" stroke="#fff" stroke-width="1.4"
+              stroke-linecap="round" opacity=".68"/>
+          </g>
+      
+          <!-- 礼物盒 -->
+          <g id="simple-gift">
+            <rect x="-9" y="-8" width="18" height="16" rx="2" fill="#e24b41" stroke="#123a28" stroke-width="1.6"/>
+            <rect x="-2.2" y="-8" width="4.4" height="16" fill="#ffd34d"/>
+            <rect x="-9" y="-2" width="18" height="4" fill="#ffd34d"/>
+            <path d="M0 -8C-3 -14 -9 -12.5 -7.5 -8C-5.5 -5 -2 -6 0 -8ZM0 -8C3 -14 9 -12.5 7.5 -8C5.5 -5 2 -6 0 -8Z"
+              fill="#ffd34d" stroke="#123a28" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+      
+          <!-- 拐杖糖 -->
+          <g id="simple-cane">
+            <path d="M0 14V0A7 7 0 0 1 14 0V5" fill="none" stroke="#f8f3e4" stroke-width="8" stroke-linecap="round"/>
+            <path d="M0 14V0A7 7 0 0 1 14 0V5" fill="none" stroke="#e64a3d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M0 14V0A7 7 0 0 1 14 0V5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="2 6"/>
+          </g>
+      
+          <!-- 六瓣小花 -->
+          <g id="simple-petal">
+            <path d="M0 -1C-3.2 -4 -3.6 -8 0 -11C3.6 -8 3.2 -4 0 -1Z" fill="#e64a3d" stroke="#123a28"
+              stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <g id="simple-flower">
+            <use href="#simple-petal"/>
+            <use href="#simple-petal" transform="rotate(60)"/>
+            <use href="#simple-petal" transform="rotate(120)"/>
+            <use href="#simple-petal" transform="rotate(180)"/>
+            <use href="#simple-petal" transform="rotate(240)"/>
+            <use href="#simple-petal" transform="rotate(300)"/>
+            <circle r="3.2" fill="#ffd34d" stroke="#123a28" stroke-width="1.2"/>
+          </g>
+        </defs>
+      
+        <!-- 树顶星 -->
+        <polygon class="star" id="star"
+          points="130,18 143,52 180,54 151,76 161,112 130,92 99,112 109,76 80,54 117,52"/>
+      
+        <!-- 树干 -->
+        <rect class="trunk" x="114" y="350" width="32" height="48" rx="6"/>
+      
+        <!-- 树体 -->
+        <path class="tree-body"
+          d="M130 96L186 176L158 176L210 266L174 266L232 360L28 360L86 266L50 266L102 176L74 176Z"/>
+      
+        <!-- 简笔受光面 -->
+        <g fill="#48b17b" opacity=".34">
+          <path d="M130 108L176 171L84 171Z"/>
+          <path d="M130 184L200 261L60 261Z"/>
+          <path d="M130 274L221 355L39 355Z"/>
+        </g>
+      
+        <!-- 装饰层：雪花、挂球、礼物、小星星 -->
+        <g class="deco">
+          <!-- 顶层 -->
+          <use href="#simple-flake" transform="translate(130 133) scale(.75)"/>
+          <use href="#simple-flake" transform="translate(98 143) scale(.5)"/>
+          <use href="#simple-flake" transform="translate(161 132) scale(.45)"/>
+          <use href="#simple-star4" transform="translate(118 121) scale(.55)"/>
+          <use href="#simple-star4" transform="translate(151 141) scale(.5)"/>
+          <use href="#simple-star4" transform="translate(140 156) scale(.38)"/>
+          <use href="#simple-ball" fill="#e64a3d" transform="translate(105 151) scale(.8)"/>
+          <use href="#simple-ball" fill="#ffd04a" transform="translate(157 152) scale(.75)"/>
+      
+          <!-- 中层 -->
+          <use href="#simple-flake" transform="translate(83 201) scale(.78)"/>
+          <use href="#simple-flake" transform="translate(175 196) scale(.7)"/>
+          <use href="#simple-flake" transform="translate(128 194) scale(.55)"/>
+          <use href="#simple-flake" transform="translate(157 214) scale(.42)"/>
+          <use href="#simple-gift" transform="translate(130 236) scale(.8)"/>
+          <use href="#simple-ball" fill="#ffd04a" transform="translate(102 224) scale(.72)"/>
+          <use href="#simple-ball" fill="#e64a3d" transform="translate(160 231) scale(.62)"/>
+          <use href="#simple-ball" fill="#5cc4e6" transform="translate(188 221) scale(.68)"/>
+          <use href="#simple-star4" transform="translate(145 203) scale(.45)"/>
+          <use href="#simple-star4" transform="translate(115 240) scale(.38)"/>
+          <use href="#simple-star4" transform="translate(183 238) scale(.35)"/>
+      
+          <!-- 下层 -->
+          <use href="#simple-flake" transform="translate(75 288) scale(.92)"/>
+          <use href="#simple-flake" transform="translate(184 284) scale(.9)"/>
+          <use href="#simple-flake" transform="translate(121 278) scale(.52)"/>
+          <use href="#simple-flake" transform="translate(204 306) scale(.45)"/>
+          <use href="#simple-flake" transform="translate(57 313) scale(.48)"/>
+          <use href="#simple-gift" transform="translate(131 302) scale(.86)"/>
+          <use href="#simple-ball" fill="#e64a3d" transform="translate(103 319) scale(.8)"/>
+          <use href="#simple-ball" fill="#ffd04a" transform="translate(158 316) scale(.78)"/>
+          <use href="#simple-ball" fill="#5cc4e6" transform="translate(196 297) scale(.72)"/>
+          <use href="#simple-cane" transform="translate(45 314) rotate(8) scale(.75)"/>
+          <use href="#simple-cane" transform="translate(214 314) scale(-.75 .75) rotate(-8)"/>
+          <use href="#simple-star4" transform="translate(151 277) scale(.5)"/>
+          <use href="#simple-star4" transform="translate(95 300) scale(.4)"/>
+          <use href="#simple-star4" transform="translate(171 341) scale(.35)"/>
+          <use href="#simple-flower" transform="translate(43 353) scale(.8)"/>
+          <use href="#simple-flower" transform="translate(217 352) scale(.8)"/>
+      
+          <!-- 零星小雪点 -->
+          <g fill="#eefaff" opacity=".8">
+            <circle cx="88" cy="160" r="1.2"/>
+            <circle cx="173" cy="158" r="1.1"/>
+            <circle cx="72" cy="232" r="1.2"/>
+            <circle cx="197" cy="234" r="1.1"/>
+            <circle cx="62" cy="284" r="1.2"/>
+            <circle cx="209" cy="291" r="1.2"/>
+            <circle cx="76" cy="326" r="1.1"/>
+            <circle cx="187" cy="325" r="1.1"/>
+          </g>
+        </g>
+      
+        <!-- 红金丝带 -->
+        <path class="ribbon-red" d="M78 160C106 170 150 170 182 158"/>
+        <path class="ribbon-gold" d="M78 160C106 170 150 170 182 158"/>
+      
+        <path class="ribbon-red" d="M186 246C156 260 104 260 74 246"/>
+        <path class="ribbon-gold" d="M186 246C156 260 104 260 74 246"/>
+      
+        <path class="ribbon-red" d="M52 330C96 350 164 350 208 330"/>
+        <path class="ribbon-gold" d="M52 330C96 350 164 350 208 330"/>
+      
+        <!-- 空白灯泡：JS 控制流水，样式沿用 j.css -->
+        <g id="bulbs">
+          <circle class="bulb" cx="92" cy="166" r="5.5"/>
+          <circle class="bulb" cx="118" cy="170" r="5.5"/>
+          <circle class="bulb" cx="146" cy="170" r="5.5"/>
+          <circle class="bulb" cx="170" cy="164" r="5.5"/>
+      
+          <circle class="bulb" cx="172" cy="250" r="5.5"/>
+          <circle class="bulb" cx="146" cy="256" r="5.5"/>
+          <circle class="bulb" cx="116" cy="256" r="5.5"/>
+          <circle class="bulb" cx="88" cy="250" r="5.5"/>
+      
+          <circle class="bulb" cx="66" cy="336" r="5.5"/>
+          <circle class="bulb" cx="96" cy="345" r="5.5"/>
+          <circle class="bulb" cx="130" cy="348" r="5.5"/>
+          <circle class="bulb" cx="164" cy="345" r="5.5"/>
+          <circle class="bulb" cx="194" cy="336" r="5.5"/>
+        </g>
+      </svg>
+    </div>
+    </div>
+
+  </div>
+  <section class="cloud-card" id="cloudCard" role="dialog" aria-modal="false"
+    aria-labelledby="cloudCardTitle" aria-hidden="true">
+    <button class="cloud-card-close" id="cloudCardClose" type="button" aria-label="关闭云朵来信">×</button>
+    <div class="cloud-card-head">
+      <span class="cloud-card-kicker">云朵来信</span>
+      <span class="cloud-card-tag" id="cloudCardTitle">睡前</span>
+    </div>
+    <p class="cloud-card-text" id="cloudCardText" aria-live="polite"></p>
+    <div class="cloud-card-foot">点一下云朵，再抽一句</div>
+  </section>
+  <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+  <div id="snow-layer" aria-hidden="true"></div>
+</div>
+
+<script src="文字/新建 文本文档.js"></script>
+<script>
+const stageEl = document.getElementById('stage');
+const bubbleEl = document.getElementById('bubble');
+const moonBtn = document.getElementById('moonBtn');
+let bubbleTimer = 0;
+
+function showBubble(text, anchor) {
+  if (!text || !anchor) return;
+  const stageRect = stageEl.getBoundingClientRect();
+  const rect = anchor.getBoundingClientRect();
+  bubbleEl.textContent = text;
+  bubbleEl.style.left = `${rect.left + rect.width / 2 - stageRect.left}px`;
+  bubbleEl.style.top = `${rect.top - stageRect.top - 8}px`;
+  bubbleEl.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubbleEl.classList.remove('show'), 3200);
+}
+
+function hideBubble() {
+  clearTimeout(bubbleTimer);
+  bubbleEl.classList.remove('show');
+}
+
+moonBtn.addEventListener('click', () => {
+  const isFull = moonBtn.classList.toggle('full');
+  moonBtn.setAttribute('aria-pressed', String(isFull));
+  moonBtn.setAttribute('aria-label', isFull ? '切换成弯月' : '切换成满月');
+});
+
+document.getElementById('star').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('on');
+});
+
+const snowLayer = document.getElementById('snow-layer');
+
+function createSnow() {
+  const count = 45; // 数量别太多，手机稳
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.className = 'snow';
+
+    const size = 3 + Math.random() * 6;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.opacity = 0.35 + Math.random() * 0.55;
+
+    // 每片雪花独立速度/延迟/横飘
+    s.style.animationDuration = (8 + Math.random() * 8) + 's';
+    s.style.animationDelay = (-Math.random() * 12) + 's';
+    s.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+
+    snowLayer.appendChild(s);
+  }
+}
+createSnow();
+
+const bulbs = [...document.querySelectorAll('.bulb')];
+const colors = ['red', 'yellow', 'blue', 'green', 'pink'];
+
+// 给每个灯泡预设颜色，视觉更丰富
+bulbs.forEach((b, i) => {
+  b.dataset.color = colors[i % colors.length];
+});
+
+let flowIndex = 0;
+let flowTimer = null;
+
+function startFlow(interval = 220) {
+  stopFlow();
+  flowTimer = setInterval(() => {
+    bulbs.forEach(b => b.classList.remove('on'));
+    // 点亮当前 + 前一个，形成拖尾流水
+    const cur = bulbs[flowIndex % bulbs.length];
+    const prev = bulbs[(flowIndex - 1 + bulbs.length) % bulbs.length];
+    cur.classList.add('on');
+    prev.classList.add('on');
+    flowIndex++;
+  }, interval);
+}
+
+function stopFlow() {
+  if (flowTimer) clearInterval(flowTimer);
+  flowTimer = null;
+}
+
+const ballYou = document.getElementById('ballYou');
+const ballHer = document.getElementById('ballHer');
+const objects = document.getElementById('objects');
+const treeEl = document.querySelector('.tree-wrap');
+
+const balls = [
+  { el: ballYou, x: 26, dir: 1, speed: 0.035, nextJump: 700 },
+  { el: ballHer, x: 66, dir: -1, speed: 0.03, nextJump: 1250 }
+];
+
+let lastT = 0;
+
+function getStageMetrics() {
+  const s = objects.getBoundingClientRect();
+  const tr = treeEl.getBoundingClientRect();
+  return {
+    s,
+    treeCenter: (tr.left + tr.right) / 2 - s.left,
+    treeHalf: tr.width * 0.38
+  };
+}
+
+function tick(t) {
+  if (!lastT) lastT = t;
+  const dt = Math.min((t - lastT) / 1000, 0.05);
+  lastT = t;
+
+  const { s, treeCenter, treeHalf } = getStageMetrics();
+  const stageW = s.width;
+
+  balls.forEach((b, i) => {
+    const r = b.el.getBoundingClientRect();
+    const halfW = r.width / 2;
+
+    b.x += b.dir * b.speed * (dt * 60);
+
+    // 左右墙边界
+    const minX = (14 + (halfW / stageW) * 100);
+    const maxX = 86 - (halfW / stageW) * 100;
+    if (b.x < minX) { b.x = minX; b.dir = 1; }
+    if (b.x > maxX) { b.x = maxX; b.dir = -1; }
+
+    // 树碰撞：中心不能进树横向区域
+    const centerPx = (b.x / 100) * stageW;
+    if (Math.abs(centerPx - treeCenter) < treeHalf + halfW) {
+      if (centerPx < treeCenter) {
+        b.x = ((treeCenter - treeHalf - halfW) / stageW) * 100;
+        b.dir = -1;
+      } else {
+        b.x = ((treeCenter + treeHalf + halfW) / stageW) * 100;
+        b.dir = 1;
+      }
+    }
+
+    // 两个雪球互不重叠
+    const other = balls[1 - i];
+    const dxPx = Math.abs((b.x - other.x) / 100 * stageW);
+    const minDist = r.width * 1.05;
+    if (dxPx < minDist) {
+      if (b.x < other.x) {
+        b.x = other.x - (minDist / stageW) * 100;
+        b.dir = -1;
+      } else {
+        b.x = other.x + (minDist / stageW) * 100;
+        b.dir = 1;
+      }
+    }
+
+    b.el.style.left = b.x + '%';
+
+    // 两只雪球错开时间蹦，避免一起跳
+    if (t > b.nextJump) {
+      b.el.classList.add('jump');
+      setTimeout(() => b.el.classList.remove('jump'), 560);
+      b.nextJump = t + 1600 + Math.random() * 700;
+    }
+  });
+
+  requestAnimationFrame(tick);
+}
+
+const musicBox = document.getElementById('musicBox');
+const musicBoxAudio = document.getElementById('musicBoxAudio');
+let boxOpen = false;
+
+musicBoxAudio.volume = 0.7;
+
+function openMusicBox() {
+  if (boxOpen) return;
+  boxOpen = true;
+  musicBox.classList.add('open');
+  musicBox.setAttribute('aria-pressed', 'true');
+  musicBox.setAttribute('aria-label', '合上音乐盒，暂停音乐');
+  musicBoxAudio.currentTime = 0;
+  const playPromise = musicBoxAudio.play();
+  if (playPromise) {
+    playPromise.catch(() => {
+      if (!boxOpen) return;
+      closeMusicBox();
+      showBubble('音乐暂时没响，再点一下试试', musicBox);
+    });
+  }
+  startFlow(160);
+  closeCloudCard();
+  showBubble('圣诞快乐，女侠', musicBox);
+}
+
+function closeMusicBox() {
+  if (!boxOpen) return;
+  boxOpen = false;
+  musicBox.classList.remove('open');
+  musicBox.setAttribute('aria-pressed', 'false');
+  musicBox.setAttribute('aria-label', '打开音乐盒，播放音乐');
+  musicBoxAudio.pause();
+  musicBoxAudio.currentTime = 0;
+  hideBubble();
+  startFlow(240);
+}
+
+musicBox.addEventListener('click', () => {
+  if (boxOpen) closeMusicBox();
+  else openMusicBox();
+});
+
+musicBox.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (boxOpen) closeMusicBox();
+    else openMusicBox();
+  }
+});
+
+// ===== 云朵信箱：两朵云 → 分类 → 随机抽一句 =====
+const CLOUD_MAP = {
+  cloudSleep: { category: '睡前', tone: 'sleep' },
+  cloudChat: { category: '闲聊', tone: 'chat' }
+};
+
+// 聊天记录里的表情占位符，显示时换成真实表情
+const CLOUD_EMOJI = {
+  调皮: '😜',
+  旺柴: '🐶',
+  呲牙: '😁',
+  偷笑: '🤭',
+  得意: '😎'
+};
+
+const cloudCard = document.getElementById('cloudCard');
+const cloudCardTitle = document.getElementById('cloudCardTitle');
+const cloudCardText = document.getElementById('cloudCardText');
+const cloudCardClose = document.getElementById('cloudCardClose');
+const cloudDecks = new Map();
+let activeCloud = null;
+
+function escapeCloudHTML(text) {
+  return text.replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function shuffleCloudLines(lines) {
+  const deck = [...lines];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+function drawCloudLine(category) {
+  const lines = (window.CLOUD_MESSAGES && window.CLOUD_MESSAGES[category]) || [];
+  if (!lines.length) return '';
+  let deck = cloudDecks.get(category);
+  if (!deck || !deck.length) {
+    deck = shuffleCloudLines(lines);
+    cloudDecks.set(category, deck);
+  }
+  return deck.pop();
+}
+
+function formatCloudLine(text) {
+  return escapeCloudHTML(text).replace(/\[([^\]]+)\]/g, (raw, name) => {
+    const emoji = CLOUD_EMOJI[name];
+    return emoji ? `<span class="cloud-emoji" title="${name}">${emoji}</span>` : raw;
+  });
+}
+
+function closeCloudCard() {
+  if (!cloudCard.classList.contains('show')) return;
+  cloudCard.classList.remove('show');
+  cloudCard.setAttribute('aria-hidden', 'true');
+  if (activeCloud) {
+    activeCloud.setAttribute('aria-expanded', 'false');
+    activeCloud = null;
+  }
+}
+
+function openCloudCard(button, config) {
+  const line = drawCloudLine(config.category);
+  if (!line) {
+    showBubble('云朵里的字还没准备好', button);
+    return;
+  }
+  hideBubble();
+  closeCloudCard();
+  activeCloud = button;
+  button.setAttribute('aria-expanded', 'true');
+  cloudCardTitle.textContent = config.category;
+  cloudCard.dataset.tone = config.tone;
+  cloudCardText.innerHTML = formatCloudLine(line);
+  cloudCard.classList.add('show');
+  cloudCard.setAttribute('aria-hidden', 'false');
+  button.classList.remove('puff');
+  void button.offsetWidth;
+  button.classList.add('puff');
+  window.setTimeout(() => button.classList.remove('puff'), 480);
+}
+
+Object.entries(CLOUD_MAP).forEach(([id, config]) => {
+  const button = document.getElementById(id);
+  if (!button) return;
+  button.addEventListener('click', () => openCloudCard(button, config));
+});
+
+cloudCardClose.addEventListener('click', closeCloudCard);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeCloudCard();
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (!cloudCard.classList.contains('show')) return;
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest('.cloud') || cloudCard.contains(target)) return;
+  closeCloudCard();
+});
+
+requestAnimationFrame(tick);
+
+// 灯光先默认跑起来；打开音乐盒后节奏加快
+startFlow(240);
+</script>
+</body>
+</html>

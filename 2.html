@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>松树 · 正常比例版</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#9a6540}
+  #stage{
+    position:relative;width:100vw;height:100vh;overflow:hidden;
+    background:#9a6540;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .tree-wrap{
+    width:min(56vw,300px);
+    height:min(80vh,560px);
+  }
+
+  .tree-wrap svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));
+  }
+
+  .tree-body{
+    fill:url(#treeGrad);
+    stroke:#123a28;
+    stroke-width:6;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+  }
+
+  .trunk{
+    fill:#7b4f2a;
+    stroke:#123a28;
+    stroke-width:6;
+    stroke-linejoin:round;
+  }
+
+  .star{
+    fill:#ffd34d;
+    stroke:#7a4a00;
+    stroke-width:4;
+    stroke-linejoin:round;
+    transform-box:fill-box;
+    transform-origin:center;
+    transition:transform .3s ease, filter .3s ease;
+  }
+  .star.on{
+    transform:scale(1.12);
+    filter:drop-shadow(0 0 10px #ffd34d);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="tree-wrap">
+    <svg viewBox="0 0 240 380" aria-label="圣诞树">
+      <defs>
+        <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34a56a"/>
+          <stop offset="55%" stop-color="#237a4d"/>
+          <stop offset="100%" stop-color="#175636"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 树顶星 -->
+      <polygon class="star" id="star"
+        points="120,20 129,46 157,48 135,65 142,92 120,77 98,92 105,65 83,48 111,46"
+      />
+
+      <!-- 树干 -->
+      <rect class="trunk" x="106" y="318" width="28" height="46" rx="5"/>
+
+      <!-- 树体：4层对称松树 -->
+      <path class="tree-body"
+        d="M120 82
+           L166 158
+           L144 158
+           L190 232
+           L160 232
+           L210 318
+           L30 318
+           L80 232
+           L50 232
+           L96 158
+           L74 158
+           Z"
+      />
+
+      <!-- 可选：树内分层线 -->
+      <path d="M94 158 L120 174 L146 158" fill="none" stroke="#123a28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M76 232 L120 254 L164 232" fill="none" stroke="#123a28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+document.getElementById('star').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('on');
+});
+</script>
+</body>
+</html>

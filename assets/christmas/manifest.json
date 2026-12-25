@@ -1,0 +1,231 @@
+{
+  "name": "圣诞素材包 · with icons Christmas",
+  "license": "MIT",
+  "licenseFile": "LICENSE-withicons.txt",
+  "source": {
+    "site": "https://withicons.com/free/christmas-icons.html",
+    "author": "with icons (Evergrow)",
+    "package": "@withicons/holiday",
+    "version": "0.7.2",
+    "cdnPattern": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/{name}.svg"
+  },
+  "note": "SVG 原始尺寸为 24×24，矢量可任意放大；PNG 为 512×512 透明底，由对应 SVG 渲染。",
+  "icons": [
+    {
+      "id": "christmas-tree",
+      "zh": "圣诞树",
+      "group": "tree",
+      "sourcePage": "https://withicons.com/icons/christmas-tree.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/christmas-tree.svg",
+      "svgBytes": 5231,
+      "pngBytes": 50743
+    },
+    {
+      "id": "north-star",
+      "zh": "树顶星",
+      "group": "tree",
+      "sourcePage": "https://withicons.com/icons/north-star.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/north-star.svg",
+      "svgBytes": 3824,
+      "pngBytes": 105666
+    },
+    {
+      "id": "star",
+      "zh": "星星",
+      "group": "tree",
+      "sourcePage": "https://withicons.com/icons/star.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/star.svg",
+      "svgBytes": 3509,
+      "pngBytes": 89335
+    },
+    {
+      "id": "sparkles",
+      "zh": "星光",
+      "group": "tree",
+      "sourcePage": "https://withicons.com/icons/sparkles.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/sparkles.svg",
+      "svgBytes": 4505,
+      "pngBytes": 99948
+    },
+    {
+      "id": "gift-stack",
+      "zh": "礼物堆",
+      "group": "gifts",
+      "sourcePage": "https://withicons.com/icons/gift-stack.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/gift-stack.svg",
+      "svgBytes": 5344,
+      "pngBytes": 65008
+    },
+    {
+      "id": "gift",
+      "zh": "礼物盒",
+      "group": "gifts",
+      "sourcePage": "https://withicons.com/icons/gift.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/gift.svg",
+      "svgBytes": 5232,
+      "pngBytes": 67641
+    },
+    {
+      "id": "bauble",
+      "zh": "圣诞彩球",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/bauble.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/bauble.svg",
+      "svgBytes": 5284,
+      "pngBytes": 58241
+    },
+    {
+      "id": "wreath",
+      "zh": "圣诞花环",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/wreath.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/wreath.svg",
+      "svgBytes": 6159,
+      "pngBytes": 66641
+    },
+    {
+      "id": "stocking",
+      "zh": "圣诞袜",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/stocking.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/stocking.svg",
+      "svgBytes": 5640,
+      "pngBytes": 50899
+    },
+    {
+      "id": "jingle-bells",
+      "zh": "铃铛",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/jingle-bells.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/jingle-bells.svg",
+      "svgBytes": 4492,
+      "pngBytes": 64317
+    },
+    {
+      "id": "holly",
+      "zh": "冬青",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/holly.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/holly.svg",
+      "svgBytes": 4600,
+      "pngBytes": 63108
+    },
+    {
+      "id": "mistletoe",
+      "zh": "槲寄生",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/mistletoe.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/mistletoe.svg",
+      "svgBytes": 2734,
+      "pngBytes": 42394
+    },
+    {
+      "id": "poinsettia",
+      "zh": "一品红",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/poinsettia.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/poinsettia.svg",
+      "svgBytes": 3817,
+      "pngBytes": 61480
+    },
+    {
+      "id": "snowflake",
+      "zh": "雪花",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/snowflake.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/snowflake.svg",
+      "svgBytes": 4465,
+      "pngBytes": 71392
+    },
+    {
+      "id": "snow-globe",
+      "zh": "水晶球",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/snow-globe.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/snow-globe.svg",
+      "svgBytes": 2912,
+      "pngBytes": 58424
+    },
+    {
+      "id": "snowman",
+      "zh": "雪人",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/snowman.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/snowman.svg",
+      "svgBytes": 4058,
+      "pngBytes": 43101
+    },
+    {
+      "id": "candy-cane",
+      "zh": "拐杖糖",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/candy-cane.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/candy-cane.svg",
+      "svgBytes": 6303,
+      "pngBytes": 83044
+    },
+    {
+      "id": "gingerbread-man",
+      "zh": "姜饼人",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/gingerbread-man.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/gingerbread-man.svg",
+      "svgBytes": 7155,
+      "pngBytes": 72990
+    },
+    {
+      "id": "nutcracker",
+      "zh": "胡桃夹子",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/nutcracker.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/nutcracker.svg",
+      "svgBytes": 2472,
+      "pngBytes": 37153
+    },
+    {
+      "id": "christmas-candle",
+      "zh": "圣诞蜡烛",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/christmas-candle.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/christmas-candle.svg",
+      "svgBytes": 4478,
+      "pngBytes": 99454
+    },
+    {
+      "id": "santa-hat",
+      "zh": "圣诞帽",
+      "group": "decor",
+      "sourcePage": "https://withicons.com/icons/santa-hat.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/santa-hat.svg",
+      "svgBytes": 3041,
+      "pngBytes": 51458
+    },
+    {
+      "id": "fireplace",
+      "zh": "壁炉",
+      "group": "scene",
+      "sourcePage": "https://withicons.com/icons/fireplace.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/fireplace.svg",
+      "svgBytes": 2936,
+      "pngBytes": 91955
+    },
+    {
+      "id": "sleigh",
+      "zh": "雪橇",
+      "group": "scene",
+      "sourcePage": "https://withicons.com/icons/sleigh.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/sleigh.svg",
+      "svgBytes": 5718,
+      "pngBytes": 61963
+    },
+    {
+      "id": "reindeer",
+      "zh": "驯鹿",
+      "group": "scene",
+      "sourcePage": "https://withicons.com/icons/reindeer.html",
+      "svgUrl": "https://cdn.jsdelivr.net/npm/@withicons/holiday@0.7.2/dist/svg/christmas/reindeer.svg",
+      "svgBytes": 5358,
+      "pngBytes": 58707
+    }
+  ]
+}
